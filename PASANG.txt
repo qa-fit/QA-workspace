@@ -1,0 +1,29 @@
+QA WORKSPACE — CARA MEMASANG IKON APLIKASI DI HP
+================================================
+
+A. Siapkan web app (sekali saja, oleh Admin)
+   1. Di Apps Script: ganti/tambah file code.gs, index.html, dan file BARU "hp" (HTML).
+   2. Deploy → Manage deployments → Edit → New version.
+      Pastikan "Who has access" = "Anyone" (login tetap pakai akun QA Workspace).
+   3. Salin alamat web app (berakhiran /exec).
+
+B. Taruh folder ini di internet (gratis, GitHub Pages)
+   1. Buat akun di github.com → New repository → nama: qa-workspace → Public → Create.
+   2. "uploading an existing file" → seret SEMUA isi folder ini (index.html, manifest.webmanifest,
+      sw.js, folder ikon) → Commit.
+   3. Buka index.html di GitHub → ikon pensil (edit) → ganti TEMPEL_ALAMAT_WEB_APP_DI_SINI
+      dengan alamat /exec dari langkah A.3 → Commit.
+   4. Settings → Pages → Source: "Deploy from a branch" → Branch: main / (root) → Save.
+      Tunggu ±1 menit. Alamat aplikasi: https://NAMA-AKUN.github.io/qa-workspace/
+   5. (Opsional) Di code.gs isi CONFIG.ICON_URL dengan
+      https://NAMA-AKUN.github.io/qa-workspace/ikon/icon-192.png lalu deploy versi baru
+      → ikon juga muncul di tab browser.
+
+C. Pasang di HP (setiap staf)
+   Android (Chrome): buka alamat B.4 → menu ⋮ → "Instal aplikasi" / "Tambahkan ke layar utama".
+   iPhone (Safari) : buka alamat B.4 → tombol Bagikan → "Tambah ke Layar Utama" → Tambah.
+   Ikon QA Workspace muncul di layar utama dan terbuka layar penuh seperti aplikasi.
+
+Catatan
+- Data tidak disimpan di HP; semua tetap di Google Sheet seperti versi PC.
+- Jika alamat web app berubah (deploy baru dengan alamat lain), cukup ubah baris APP_URL di index.html.

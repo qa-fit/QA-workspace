@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<!--
+  QA Workspace — "aplikasi pembungkus" untuk HP (ikon di layar utama + layar penuh).
+  SATU-SATUNYA YANG PERLU DIUBAH: alamat web app Apps Script di bawah (yang berakhiran /exec).
+-->
+<script>const APP_URL = 'TEMPEL_ALAMAT_WEB_APP_DI_SINI';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QA Workspace</title>
+<meta name="theme-color" content="#2f5d3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QA Workspace">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon/icon-192.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon-180.png">
+<style>
+  html, body { margin:0; height:100%; background:#2f5d3a; overflow:hidden; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  #app { position:fixed; left:0; right:0; bottom:0; top:env(safe-area-inset-top); width:100%; height:calc(100% - env(safe-area-inset-top)); border:0; background:#f6f7f6; }
+  #splash { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; color:#fff;
+    background:radial-gradient(circle at 70% 20%, #4a8a58, #1f4428 70%); transition:opacity .35s; z-index:2; }
+  #splash img { width:112px; height:112px; border-radius:26px; box-shadow:0 12px 30px #0005; animation:napas 1.6s ease-in-out infinite; }
+  #splash > b { font-size:22px; letter-spacing:.3px; }
+  #splash small { opacity:.75; font-size:13px; }
+  #splash.hilang { opacity:0; pointer-events:none; }
+  @keyframes napas { 50% { transform:scale(1.05); } }
+  #pesan { display:none; max-width:300px; text-align:center; font-size:14px; line-height:1.5; }
+  #pesan button { margin-top:12px; font:inherit; padding:9px 18px; border-radius:10px; border:0; background:#fff; color:#2f5d3a; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="ikon/icon-512.png" alt="">
+  <b>QA Workspace</b>
+  <small id="status">Membuka…</small>
+  <div id="pesan"></div>
+</div>
+<iframe id="app" title="QA Workspace" allow="clipboard-read; clipboard-write; fullscreen; camera" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+  const splash = document.getElementById('splash'), frame = document.getElementById('app'), pesan = document.getElementById('pesan'), st = document.getElementById('status');
+  function tampilPesan(html) { st.style.display = 'none'; pesan.style.display = 'block'; pesan.innerHTML = html; }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+    tampilPesan('Alamat web app belum diisi.<br>Buka file <b>index.html</b> dan ganti <code>TEMPEL_ALAMAT_WEB_APP_DI_SINI</code> dengan alamat web app (berakhiran <b>/exec</b>).');
+  } else if (!navigator.onLine) {
+    tampilPesan('Tidak ada koneksi internet.<br><button onclick="location.reload()">Coba lagi</button>');
+  } else {
+    frame.src = APP_URL;
+    frame.addEventListener('load', () => setTimeout(() => splash.classList.add('hilang'), 250));
+    setTimeout(() => { if (!splash.classList.contains('hilang')) st.textContent = 'Masih memuat… pastikan koneksi stabil'; }, 12000);
+  }
+  window.addEventListener('online', () => { if (!frame.src) location.reload(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
